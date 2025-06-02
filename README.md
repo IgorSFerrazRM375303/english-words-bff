@@ -41,8 +41,12 @@ Nesta branch, foi instalada e configurada a dependência **New Relic** para moni
    node src/app.js
    ```
 
+## O que mudou?
+
+[Clique e veja o que foi feito nesta branch](https://github.com/jaisonschmidt/fiap-bff/compare/04-configure-rate-limit...05-configure-actions)
+
 ---
 
 ## Próximo passo
 
-[➜ Configurar Deploy com Github Actions](../../tree/05-configure-actions)
+[➜ Configurar Deploy com Github Actions](../../tree/06-configure-actions)
