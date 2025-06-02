@@ -43,6 +43,10 @@ Foi instalado e configurado o pacote **cors** para permitir que a API aceite req
    node src/app.js
    ```
 
+## O que mudou?
+
+[Clique e veja o que foi feito nesta branch](https://github.com/jaisonschmidt/fiap-bff/compare/02-integrate-with-openai...03-configure-cors)
+
 ---
 ## Próximo passo
 
