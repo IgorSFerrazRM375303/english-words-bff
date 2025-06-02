@@ -42,6 +42,10 @@ Middlewares são funções executadas durante o ciclo de processamento de uma re
    http://localhost:3000/health
    ```
 
+## O que mudou?
+
+[Clique e veja o que foi feito nesta branch](https://github.com/jaisonschmidt/fiap-bff/compare/main...01-configure-basic-project)
+
 ---
 ## Próximo passo
 
