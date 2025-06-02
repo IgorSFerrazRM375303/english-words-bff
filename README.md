@@ -68,6 +68,10 @@ Para utilizar a API da OpenAI, é necessário criar uma chave de API:
 
 4. Faça requisições para a rota `/ask` para interagir com a OpenAI.
 
+## O que mudou?
+
+[Clique e veja o que foi feito nesta branch](https://github.com/jaisonschmidt/fiap-bff/compare/01-configure-basic-project...02-integrate-with-openai)
+
 ---
 
 ## Próximo passo
