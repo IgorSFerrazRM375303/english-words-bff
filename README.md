@@ -72,4 +72,4 @@ Para utilizar a API da OpenAI, é necessário criar uma chave de API:
 
 ## Próximo passo
 
-[➜ Configuração de CORS](../../tree/02-integrate-with-openai)
+[➜ Configuração de CORS](../../tree/03-configure-cors)
