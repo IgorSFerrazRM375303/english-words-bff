@@ -51,6 +51,10 @@ Com essa configuração, todas as rotas da aplicação ficam protegidas contra e
    node src/app.js
    ```
 
+## O que mudou?
+
+[Clique e veja o que foi feito nesta branch](https://github.com/jaisonschmidt/fiap-bff/compare/03-configure-cors...04-configure-rate-limit)
+
 ---
 
 ## Próximo passo
