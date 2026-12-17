@@ -4,7 +4,7 @@ const DEFAULT_ORIGINS = ['http://localhost:3000', 'http://127.0.0.1:3000'];
 /**
  * Converte a lista de origens em regras de comparação.
  * Aceita "*" como curinga, útil para as prévias da Vercel:
- * https://english-words-web-*.vercel.app
+ * https://english-words-web-*-fiap-ead8.vercel.app
  */
 function parseOrigins(value) {
   const list = (value || '')
