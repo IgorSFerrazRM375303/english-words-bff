@@ -1,13 +1,17 @@
 const express = require('express');
 const router = express.Router();
-const { askOpenAI } = require('../services/openaiService');
+const { getWords } = require('../services/geminiService');
 
 router.get('/', async (req, res) => {
   try {
-    const result = await askOpenAI();
-    res.json(JSON.parse(result.answer));
+    const words = await getWords();
+    res.json(words);
   } catch (err) {
-    res.status(500).json({ error: 'Erro ao consultar o OpenAI' });
+    // Loga só status e mensagem: o objeto de erro do axios traz os headers, inclusive a chave
+    const status = err.response?.status;
+    const detail = err.response?.data?.error?.message || err.message;
+    console.error(`[ask] Falha ao consultar o Gemini${status ? ` (HTTP ${status})` : ''}: ${detail}`);
+    res.status(500).json({ error: 'Erro ao consultar o Gemini' });
   }
 });
 
