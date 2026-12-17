@@ -1,4 +1,5 @@
 const axios = require('axios');
+const { validateWords } = require('../utils/validateWords');
 
 const GEMINI_API_URL = 'https://generativelanguage.googleapis.com/v1beta/models';
 // Flash Lite: nos testes respondeu sempre em ~5s; o Flash completo variou de 3s a mais de 30s
@@ -6,7 +7,8 @@ const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 // "minimal" reduz ao mínimo o raciocínio interno do modelo, deixando a resposta mais rápida
 const DEFAULT_THINKING_LEVEL = 'minimal';
 const WORD_COUNT = 5;
-const TIMEOUT_MS = 30000;
+// Acima disso a rota /ask desiste e usa a lista fixa de palavras
+const DEFAULT_TIMEOUT_MS = 15000;
 
 const SYSTEM_INSTRUCTION =
   'Você é um professor de inglês para falantes de português do Brasil. ' +
@@ -57,6 +59,7 @@ async function getWords() {
 
   const model = process.env.GEMINI_MODEL || DEFAULT_MODEL;
   const thinkingLevel = process.env.GEMINI_THINKING_LEVEL || DEFAULT_THINKING_LEVEL;
+  const timeout = Number(process.env.GEMINI_TIMEOUT_MS) || DEFAULT_TIMEOUT_MS;
 
   const response = await axios.post(
     `${GEMINI_API_URL}/${model}:generateContent`,
@@ -72,7 +75,7 @@ async function getWords() {
     },
     {
       headers: { 'x-goog-api-key': apiKey },
-      timeout: TIMEOUT_MS,
+      timeout,
     }
   );
 
@@ -85,7 +88,7 @@ async function getWords() {
     throw new Error('Resposta vazia do Gemini');
   }
 
-  return JSON.parse(text);
+  return validateWords(JSON.parse(text)).slice(0, WORD_COUNT);
 }
 
 module.exports = { getWords };

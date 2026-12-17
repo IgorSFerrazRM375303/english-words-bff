@@ -1,0 +1,152 @@
+[
+  {
+    "word": "accomplish",
+    "description": "Verbo que significa realizar ou concluir algo com sucesso, geralmente um objetivo que exigiu esforço.",
+    "useCase": "She worked hard to accomplish her goals this year."
+  },
+  {
+    "word": "reliable",
+    "description": "Adjetivo para algo ou alguém em quem se pode confiar, que funciona ou age de forma consistente.",
+    "useCase": "He is a reliable friend who always keeps his promises."
+  },
+  {
+    "word": "furthermore",
+    "description": "Conector formal que significa 'além disso', usado para acrescentar um argumento.",
+    "useCase": "The plan is cheap; furthermore, it is easy to implement."
+  },
+  {
+    "word": "enhance",
+    "description": "Verbo que significa melhorar ou intensificar a qualidade, o valor ou a eficácia de algo.",
+    "useCase": "Reading every day can enhance your vocabulary."
+  },
+  {
+    "word": "curiosity",
+    "description": "Substantivo que significa curiosidade, o desejo de saber ou aprender algo novo.",
+    "useCase": "Children ask many questions out of pure curiosity."
+  },
+  {
+    "word": "bargain",
+    "description": "Substantivo para algo comprado por um preço bem abaixo do normal; uma pechincha.",
+    "useCase": "That jacket was a real bargain at half price."
+  },
+  {
+    "word": "overwhelming",
+    "description": "Adjetivo para algo tão intenso ou numeroso que é difícil de lidar; esmagador.",
+    "useCase": "The amount of work this week was overwhelming."
+  },
+  {
+    "word": "deadline",
+    "description": "Substantivo que significa prazo final, a data ou hora limite para entregar algo.",
+    "useCase": "The deadline for the project is next Friday."
+  },
+  {
+    "word": "itinerary",
+    "description": "Substantivo para o roteiro de uma viagem, com os lugares e horários planejados.",
+    "useCase": "Our itinerary includes three days in Lisbon and two in Porto."
+  },
+  {
+    "word": "thrive",
+    "description": "Verbo que significa prosperar, crescer ou se desenvolver muito bem.",
+    "useCase": "Plants thrive when they get enough sunlight and water."
+  },
+  {
+    "word": "awkward",
+    "description": "Adjetivo para uma situação constrangedora ou desconfortável, ou para algo difícil de manusear.",
+    "useCase": "There was an awkward silence after his joke."
+  },
+  {
+    "word": "outcome",
+    "description": "Substantivo que significa resultado ou consequência de uma ação ou processo.",
+    "useCase": "We are still waiting for the outcome of the meeting."
+  },
+  {
+    "word": "reluctant",
+    "description": "Adjetivo para quem está relutante, sem vontade de fazer algo.",
+    "useCase": "She was reluctant to speak in front of the class."
+  },
+  {
+    "word": "breakthrough",
+    "description": "Substantivo para um avanço importante ou uma descoberta que resolve um problema.",
+    "useCase": "The new vaccine was a major breakthrough in medicine."
+  },
+  {
+    "word": "sustainable",
+    "description": "Adjetivo para algo que pode ser mantido a longo prazo sem esgotar recursos ou prejudicar o meio ambiente.",
+    "useCase": "The company is investing in sustainable energy sources."
+  },
+  {
+    "word": "commute",
+    "description": "Verbo e substantivo para o trajeto diário entre a casa e o trabalho ou a escola.",
+    "useCase": "My commute to the office takes about forty minutes."
+  },
+  {
+    "word": "eager",
+    "description": "Adjetivo para quem está ansioso, no bom sentido, ou muito interessado em fazer algo.",
+    "useCase": "The students were eager to start the new course."
+  },
+  {
+    "word": "drawback",
+    "description": "Substantivo que significa desvantagem ou ponto negativo de algo.",
+    "useCase": "The only drawback of this phone is its short battery life."
+  },
+  {
+    "word": "nevertheless",
+    "description": "Advérbio que significa 'mesmo assim' ou 'no entanto', usado para introduzir um contraste.",
+    "useCase": "It was raining; nevertheless, we went for a walk."
+  },
+  {
+    "word": "acknowledge",
+    "description": "Verbo que significa reconhecer ou admitir que algo é verdade ou existe.",
+    "useCase": "He acknowledged that he had made a mistake."
+  },
+  {
+    "word": "cozy",
+    "description": "Adjetivo para um lugar aconchegante, confortável e acolhedor.",
+    "useCase": "We spent the evening in a cozy little café."
+  },
+  {
+    "word": "feasible",
+    "description": "Adjetivo para algo viável, possível de ser feito na prática.",
+    "useCase": "Is it feasible to finish the report by tomorrow?"
+  },
+  {
+    "word": "leverage",
+    "description": "Verbo usado em negócios que significa aproveitar algo ao máximo para obter vantagem.",
+    "useCase": "We can leverage our experience to win new clients."
+  },
+  {
+    "word": "resilient",
+    "description": "Adjetivo para quem se recupera rapidamente de dificuldades ou para algo resistente a impactos.",
+    "useCase": "Small businesses had to be resilient during the crisis."
+  },
+  {
+    "word": "hindsight",
+    "description": "Substantivo para a compreensão de um fato só depois que ele aconteceu; olhando para trás.",
+    "useCase": "In hindsight, we should have left earlier."
+  },
+  {
+    "word": "trustworthy",
+    "description": "Adjetivo para alguém ou algo digno de confiança.",
+    "useCase": "Always buy from trustworthy websites."
+  },
+  {
+    "word": "gather",
+    "description": "Verbo que significa reunir ou juntar pessoas ou coisas em um mesmo lugar.",
+    "useCase": "The family gathers for dinner every Sunday."
+  },
+  {
+    "word": "vivid",
+    "description": "Adjetivo para algo muito intenso e claro, como cores fortes ou lembranças nítidas.",
+    "useCase": "I still have vivid memories of my first trip abroad."
+  },
+  {
+    "word": "postpone",
+    "description": "Verbo que significa adiar, transferir algo para uma data posterior.",
+    "useCase": "The game was postponed because of the storm."
+  },
+  {
+    "word": "insight",
+    "description": "Substantivo para uma compreensão profunda e clara sobre uma situação ou problema.",
+    "useCase": "The book gave me new insight into how people learn."
+  }
+]
