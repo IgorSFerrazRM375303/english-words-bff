@@ -7,45 +7,43 @@ const express = require('express');
 // Importa o pacote express-rate-limit para limitar o número de requisições a uma rota
 const rateLimit = require('express-rate-limit');
 
+// Importa o pacote cors e as regras de origem definidas em 'config/cors.js'
+const cors = require('cors');
+const { buildCorsOptions } = require('./config/cors');
+
+// Importa o roteador definido em 'routes/ask.js' e a lista fixa de palavras
+const askRoute = require('./routes/ask');
+const { getFallbackWords } = require('./services/fallbackService');
+
 // Cria uma instância do Express
 const app = express();
-
-// Importa o pacote cors para permitir requisições de diferentes origens
-const cors = require('cors');
-
-// Importa o roteador definido em 'routes/ask.js'
-const askRoute = require('./routes/ask');
 
 // Adiciona um middleware para interpretar requisições com corpo em JSON
 app.use(express.json());
 
-// Adiciona o middleware cors para permitir requisições de diferentes origens
-const corsOptions = {
-  origin: '*', // Permite todas as origens. Altere para um domínio específico, se necessário.
-  methods: ['GET', 'POST', 'PUT', 'DELETE'], // Métodos permitidos
-  allowedHeaders: ['Content-Type', 'Authorization'], // Cabeçalhos permitidos
-};
+// Aplica o CORS: só as origens de ALLOWED_ORIGINS podem chamar o BFF pelo navegador
+app.use(cors(buildCorsOptions()));
 
-// Aplica o middleware CORS com as opções definidas acima
-app.use(cors(corsOptions));
+// Rota de saúde, antes do rate limit: verificações automáticas não consomem o limite
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok', timestamp: new Date().toISOString() });
+});
 
-// Configura o rate limit para limitar o número de requisições por IP
+// Configura o rate limit para proteger a cota do Gemini.
+// O site chama o BFF pelo próprio servidor, então todos os usuários chegam com o mesmo IP:
+// em vez de responder 429 (o site ficaria sem palavras), quem passa do limite recebe a lista fixa.
 const limiter = rateLimit({
   windowMs: 15 * 60 * 1000, // 15 minutos
-  max: 20, // Limite de 20 requisições por IP
-  message: { error: 'Muitas requisições. Tente novamente mais tarde.' },
+  max: Number(process.env.RATE_LIMIT_MAX) || 20, // Chamadas ao Gemini por IP na janela
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  handler: (req, res) => {
+    res.set('X-Words-Source', 'fallback').json(getFallbackWords());
+  },
 });
 
-// Aplica o rate limit globalmente
-app.use(limiter);
-
-// Define a rota '/ask' que utiliza o roteador importado de 'routes/ask.js'
-app.use('/ask', askRoute);
-
-// Define uma rota GET em '/health' que retorna um status 200 e um JSON indicando que o serviço está ok
-app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'ok' });
-});
+// Define a rota '/ask', com rate limit, que utiliza o roteador importado de 'routes/ask.js'
+app.use('/ask', limiter, askRoute);
 
 // Define a porta do servidor, usando a variável de ambiente PORT ou 3000 como padrão
 const PORT = process.env.PORT || 3000;
