@@ -4,7 +4,9 @@ API (Backend for Frontend) que gera palavras em inglês para estudo de vocabulá
 
 Projeto da disciplina **Front-end Engineering** do MBA FIAP (turma 11AOJR). Esta API é consumida pelo site [english-words-web](https://github.com/IgorSFerrazRM375303/english-words-web).
 
-**URL pública:** https://english-words-bff.vercel.app
+**URL pública da API:** https://english-words-bff.vercel.app
+
+**Site que consome a API:** https://english-words-web-jet.vercel.app
 
 ## Integrantes
 
