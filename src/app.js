@@ -61,11 +61,13 @@ const limiter = rateLimit({
 // Define a rota '/ask', com rate limit, que utiliza o roteador importado de 'routes/ask.js'
 app.use('/ask', limiter, askRoute);
 
-// Define a porta do servidor, usando a variável de ambiente PORT ou 3000 como padrão
-const PORT = process.env.PORT || 3000;
-
-// Inicia o servidor e exibe uma mensagem no console indicando em qual porta está rodando
-app.listen(PORT, () => console.log(`BFF rodando na porta ${PORT}`));
+// Inicia o servidor só quando o arquivo é executado direto (npm start / npm run dev).
+// Quando importado (pela Vercel ou pelos testes), apenas exporta o app.
+if (require.main === module) {
+  // Define a porta do servidor, usando a variável de ambiente PORT ou 3000 como padrão
+  const PORT = process.env.PORT || 3000;
+  app.listen(PORT, () => console.log(`BFF rodando na porta ${PORT}`));
+}
 
 // Exporta o app: a Vercel detecta o Express em src/app.js e o executa como função
 module.exports = app;
