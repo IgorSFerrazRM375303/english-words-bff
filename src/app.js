@@ -18,11 +18,27 @@ const { getFallbackWords } = require('./services/fallbackService');
 // Cria uma instância do Express
 const app = express();
 
+// Na Vercel o BFF roda atrás de um proxy: confia no primeiro X-Forwarded-For
+// para o rate limit enxergar o IP de quem chamou, e não o do proxy
+app.set('trust proxy', 1);
+
 // Adiciona um middleware para interpretar requisições com corpo em JSON
 app.use(express.json());
 
 // Aplica o CORS: só as origens de ALLOWED_ORIGINS podem chamar o BFF pelo navegador
 app.use(cors(buildCorsOptions()));
+
+// Rota raiz: descreve a API para quem abrir a URL no navegador
+app.get('/', (req, res) => {
+  res.json({
+    name: 'english-words-bff',
+    description: 'BFF que gera palavras em inglês para estudo de vocabulário',
+    endpoints: {
+      'GET /ask': 'Lista com 5 palavras: [{ word, description, useCase }]',
+      'GET /health': 'Status do serviço',
+    },
+  });
+});
 
 // Rota de saúde, antes do rate limit: verificações automáticas não consomem o limite
 app.get('/health', (req, res) => {
@@ -50,3 +66,6 @@ const PORT = process.env.PORT || 3000;
 
 // Inicia o servidor e exibe uma mensagem no console indicando em qual porta está rodando
 app.listen(PORT, () => console.log(`BFF rodando na porta ${PORT}`));
+
+// Exporta o app: a Vercel detecta o Express em src/app.js e o executa como função
+module.exports = app;

@@ -1,0 +1,6 @@
+# Nunca enviar segredos nem dependências num deploy pela CLI
+.env
+.env.*
+!.env.example
+node_modules
+.vercel
