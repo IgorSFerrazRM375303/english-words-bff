@@ -21,7 +21,7 @@ Projeto da disciplina **Front-end Engineering** do MBA FIAP (turma 11AOJR). Esta
 | Tecnologia | Uso |
 |---|---|
 | Node.js 20+ e Express | Servidor e rotas |
-| Google Gemini (`gemini-3.5-flash-lite`) | Geração das palavras |
+| Google Gemini (`gemini-3.5-flash-lite`, com modelos de reserva) | Geração das palavras |
 | Axios | Chamadas à API do Gemini |
 | cors | Controle de origens que podem chamar a API pelo navegador |
 | express-rate-limit | Proteção da cota do Gemini |
@@ -106,7 +106,15 @@ O BFF de aula, [`jaisonschmidt/fiap-bff`](https://github.com/jaisonschmidt/fiap-
 
 ### Resiliência
 
-Se o Gemini falhar (erro, timeout de 15 s, limite de requisições ou resposta fora do formato), `/ask` responde com 5 palavras sorteadas de uma lista fixa de 30. O site nunca fica sem conteúdo.
+A geração passa por até três níveis antes de desistir:
+
+1. **Modelo principal** (`gemini-3.5-flash-lite`).
+2. **Modelos de reserva**, em ordem: `gemini-3.1-flash-lite` e `gemini-flash-lite-latest`. São tentados quando o anterior responde com sobrecarga (503), limite de uso (429), erro do servidor, modelo indisponível, timeout ou resposta fora do formato. Chave inválida não troca de modelo, porque falharia em todos.
+3. **Lista fixa:** se todos falharem, `/ask` responde com 5 palavras sorteadas de uma lista de 30. O site nunca fica sem conteúdo.
+
+Cada tentativa tem até 8 s, e todas juntas até 18 s, abaixo dos 20 s que o site espera pela API.
+
+**Por que os modelos de reserva:** no plano gratuito, o Gemini responde 503 ("alta demanda") com frequência. Em 17/12/2026, o modelo principal falhou em 2 de 5 chamadas, enquanto os dois modelos de reserva responderam 5 de 5, em cerca de 1,5 s.
 
 **Efeito colateral:** a lista fixa precisa ser mantida no repositório, e, enquanto ela estiver em uso, as palavras se repetem com mais frequência.
 
@@ -138,9 +146,11 @@ A API sobe em http://localhost:3000. Para testar: `curl localhost:3000/ask`.
 |---|---|---|---|
 | `GEMINI_API_KEY` | Sim | | Chave da API do Gemini |
 | `ALLOWED_ORIGINS` | Não | `http://localhost:3000` | Origens liberadas no CORS, separadas por vírgula. Aceita `*` como curinga |
-| `GEMINI_MODEL` | Não | `gemini-3.5-flash-lite` | Modelo do Gemini |
+| `GEMINI_MODEL` | Não | `gemini-3.5-flash-lite` | Modelo principal do Gemini |
+| `GEMINI_FALLBACK_MODELS` | Não | `gemini-3.1-flash-lite,gemini-flash-lite-latest` | Modelos de reserva, em ordem. `none` desliga |
 | `GEMINI_THINKING_LEVEL` | Não | `minimal` | Nível de raciocínio do modelo |
-| `GEMINI_TIMEOUT_MS` | Não | `15000` | Tempo máximo de espera pelo Gemini antes de usar a lista fixa |
+| `GEMINI_ATTEMPT_TIMEOUT_MS` | Não | `8000` | Tempo máximo de cada tentativa |
+| `GEMINI_TIMEOUT_MS` | Não | `18000` | Tempo máximo de todas as tentativas antes de usar a lista fixa |
 | `RATE_LIMIT_MAX` | Não | `20` | Chamadas ao Gemini por IP a cada 15 minutos |
 | `PORT` | Não | `3000` | Porta local |
 
